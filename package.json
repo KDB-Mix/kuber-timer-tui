@@ -1,10 +1,18 @@
 {
   "name": "kuber-timer-tui",
-  "module": "src/index.tsx",
+  "version": "0.1.0",
+  "description": "A simple app to time your solves",
+  "license": "MIT",
+  "bin": {
+    "kuber-timer-tui": "./dist/index.js"
+  },
+  "files": ["dist"],
   "type": "module",
   "scripts": {
     "dev": "bun run --watch src/index.tsx",
-    "typecheck": "tsc --noEmit"
+    "build": "bun build ./src/index.tsx --outdir ./dist --target bun --packages external",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run typecheck && bun run build"
   },
   "devDependencies": {
     "@types/bun": "1.4.4",

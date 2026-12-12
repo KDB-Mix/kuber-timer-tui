@@ -1,5 +1,6 @@
+#!/usr/bin/env bun
 import { createCliRenderer, InputRenderableEvents, KeyEvent, TextAttributes } from "@opentui/core";
-import { createRoot, useKeyboard } from "@opentui/react";
+import { createRoot, useKeyboard, useRenderer } from "@opentui/react";
 import { useEffect, useState } from "react";
 import { randomScrambleForEvent } from "cubing/scramble";
 import { setSearchDebug } from "cubing/search";
@@ -46,9 +47,7 @@ function App() {
   }
 
   useKeyboard((key) => {
-    if (key.name === "space"){
-      handleDown(key)
-    }
+    if (key.name === "space") handleDown(key)
   })
   useEffect(() => {
     const timerInterval = setInterval(() => {
@@ -86,7 +85,7 @@ function App() {
           { name: "Skewb", description: "Skewb" },
           { name: "Square-1", description: "Square-1" },
         ]} onChange={(new_event) => {
-          selected_cube = events[new_event]
+          selected_cube = events[new_event]?? "333"
           generateNewScramble(selected_cube)
         }} width={13} height={100} focused></select>
       </box>
@@ -94,5 +93,5 @@ function App() {
   );
 }
 
-const renderer = await createCliRenderer();
+const renderer = await createCliRenderer({exitOnCtrlC:true});
 createRoot(renderer).render(<App />);
